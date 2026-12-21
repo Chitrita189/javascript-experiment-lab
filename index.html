@@ -1,1 +1,102 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Record Explorer</h1>
+        <p>JavaScript Experiment Lab</p>
+    </header>
+
+    <main>
+
+        <section class="statistics">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Mark</h3>
+                <p id="average">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Highest Mark</h3>
+                <p id="highest">0</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Add Student</h2>
+
+            <form id="studentForm">
+                <input type="text" id="name"
+                    placeholder="Student Name" required>
+
+                <input type="text" id="subject"
+                    placeholder="Subject" required>
+
+                <input type="number" id="mark"
+                    placeholder="Mark (0-100)"
+                    min="0" max="100" step="1" required>
+
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Student Records</h2>
+
+            <input type="text" id="search"
+                placeholder="Search by name or subject">
+
+            <div class="actions">
+                <button type="button" id="exportBtn">
+                    Export JSON
+                </button>
+
+                <label class="import-btn">
+                    Import JSON
+                    <input type="file" id="importFile"
+                        accept=".json,application/json">
+                </label>
+
+                <button type="button" id="resetBtn">
+                    Reset Data
+                </button>
+            </div>
+
+            <p id="message"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Mark</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
