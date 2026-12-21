@@ -3,13 +3,35 @@
 // STUDENT RECORD EXPLORER
 // ==========================================
 
-// Sample student records
-const sampleStudents = [
-    { id: 1, name: "Asha", subject: "Computer Science", mark: 92 },
-    { id: 2, name: "Ravi", subject: "Mathematics", mark: 84 }
-];
+// LOCAL STORAGE
 
-let students = [...sampleStudents];
+const STORAGE_KEY = "studentHubRecords";
+
+function loadStudents() {
+    try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedData) return [];
+
+        const records = JSON.parse(savedData);
+
+        return validateRecords(records) ? records : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+let students = loadStudents();
+
+function saveStudents() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+        return true;
+    } catch (error) {
+        showMessage("Unable to save records in this browser.");
+        return false;
+    }
+}
 
 // ==========================================
 // NAVIGATION
@@ -17,6 +39,7 @@ let students = [...sampleStudents];
 
 const navLinks = document.querySelectorAll(".nav-link");
 const pages = document.querySelectorAll(".page");
+
 const pageTitle = document.getElementById("pageTitle");
 
 const pageNames = {
@@ -36,7 +59,11 @@ function showPage(pageName) {
         link.classList.remove("active");
     });
 
-    document.getElementById(pageName).classList.add("active");
+    const selectedPage = document.getElementById(pageName);
+
+    if (!selectedPage) return;
+
+    selectedPage.classList.add("active");
 
     const selectedLink = document.querySelector(
         `.nav-link[data-page="${pageName}"]`
@@ -48,12 +75,12 @@ function showPage(pageName) {
 
     pageTitle.textContent = pageNames[pageName];
 
-    if (pageName === "students") {
-        displayStudents();
-    }
-
     if (pageName === "dashboard") {
         updateDashboard();
+    }
+
+    if (pageName === "students") {
+        displayStudents();
     }
 }
 
@@ -63,7 +90,6 @@ navLinks.forEach(link => {
     });
 });
 
-// Buttons that navigate to another section
 document.querySelectorAll("[data-go]").forEach(button => {
     button.addEventListener("click", () => {
         showPage(button.dataset.go);
@@ -80,6 +106,7 @@ function getGrade(mark) {
     if (mark >= 70) return "B";
     if (mark >= 60) return "C";
     if (mark >= 50) return "D";
+
     return "Needs practice";
 }
 
@@ -88,7 +115,7 @@ function getGrade(mark) {
 // ==========================================
 
 function calculateAverage() {
-    if (students.length === 0) return 0;
+    if (students.length === 0) return "0.00";
 
     const total = students.reduce(
         (sum, student) => sum + student.mark, 0
@@ -107,15 +134,19 @@ function findHighest() {
 
 function updateStatistics() {
     document.getElementById("total").textContent = students.length;
-    document.getElementById("average").textContent = calculateAverage();
-    document.getElementById("highest").textContent = findHighest();
+
+    document.getElementById("average").textContent =
+        calculateAverage();
+
+    document.getElementById("highest").textContent =
+        findHighest();
 }
 
 // ==========================================
-// DISPLAY STUDENTS
+// STUDENT TABLE
 // ==========================================
 
-function createStudentRow(student, showDelete = false) {
+function createStudentRow(student, showActions = false) {
     const row = document.createElement("tr");
 
     const nameCell = document.createElement("td");
@@ -128,22 +159,35 @@ function createStudentRow(student, showDelete = false) {
     markCell.textContent = student.mark;
 
     const gradeCell = document.createElement("td");
-    const badge = document.createElement("span");
-    badge.className = "grade-badge";
-    badge.textContent = getGrade(student.mark);
-    gradeCell.appendChild(badge);
 
-    row.append(nameCell, subjectCell, markCell, gradeCell);
+    const gradeBadge = document.createElement("span");
+    gradeBadge.className = "grade-badge";
+    gradeBadge.textContent = getGrade(student.mark);
 
-    if (showDelete) {
+    gradeCell.appendChild(gradeBadge);
+
+    row.append(
+        nameCell,
+        subjectCell,
+        markCell,
+        gradeCell
+    );
+
+    if (showActions) {
         const actionCell = document.createElement("td");
-        const deleteButton = document.createElement("button");
 
+        const editButton = document.createElement("button");
+        editButton.className = "edit-btn";
+        editButton.textContent = "Edit";
+        editButton.dataset.id = student.id;
+
+        const deleteButton = document.createElement("button");
         deleteButton.className = "delete-btn";
         deleteButton.textContent = "Delete";
         deleteButton.dataset.id = student.id;
 
-        actionCell.appendChild(deleteButton);
+        actionCell.append(editButton, deleteButton);
+
         row.appendChild(actionCell);
     }
 
@@ -157,12 +201,14 @@ function displayStudents(filteredStudents = students) {
     studentList.innerHTML = "";
 
     filteredStudents.forEach(student => {
-        studentList.appendChild(createStudentRow(student, true));
+        studentList.appendChild(
+            createStudentRow(student, true)
+        );
     });
 
     emptyMessage.textContent =
         filteredStudents.length === 0
-            ? "No student records found."
+            ? "No student records found. Add a student to get started."
             : "";
 
     updateStatistics();
@@ -172,12 +218,15 @@ function updateDashboard() {
     updateStatistics();
 
     const dashboardList = document.getElementById("dashboardList");
+
     dashboardList.innerHTML = "";
 
     const recentStudents = students.slice(-5).reverse();
 
     recentStudents.forEach(student => {
-        dashboardList.appendChild(createStudentRow(student));
+        dashboardList.appendChild(
+            createStudentRow(student)
+        );
     });
 
     if (recentStudents.length === 0) {
@@ -185,14 +234,15 @@ function updateDashboard() {
         const cell = document.createElement("td");
 
         cell.colSpan = 4;
-        cell.textContent = "No student records available.";
+        cell.textContent = "No student records yet. Add your first student.";
+
         row.appendChild(cell);
         dashboardList.appendChild(row);
     }
 }
 
 // ==========================================
-// MESSAGE
+// NOTIFICATION
 // ==========================================
 
 function showMessage(message) {
@@ -216,10 +266,18 @@ studentForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
+
     const subject = document.getElementById("subject").value.trim();
+
     const mark = Number(document.getElementById("mark").value);
 
-    if (!name || !subject || !Number.isInteger(mark) || mark < 0 || mark > 100) {
+    if (
+        !name ||
+        !subject ||
+        !Number.isInteger(mark) ||
+        mark < 0 ||
+        mark > 100
+    ) {
         showMessage("Please enter valid student details.");
         return;
     }
@@ -233,6 +291,11 @@ studentForm.addEventListener("submit", function(event) {
 
     students.push(newStudent);
 
+    if (!saveStudents()) {
+        students.pop();
+        return;
+    }
+
     studentForm.reset();
 
     document.getElementById("searchInput").value = "";
@@ -241,6 +304,7 @@ studentForm.addEventListener("submit", function(event) {
     displayStudents();
 
     showPage("students");
+
     showMessage("Student added successfully!");
 });
 
@@ -262,45 +326,135 @@ searchInput.addEventListener("input", function() {
 });
 
 // ==========================================
-// DELETE STUDENT
+// EDIT AND DELETE STUDENTS
 // ==========================================
 
-document.getElementById("studentList").addEventListener("click", function(event) {
-    if (event.target.classList.contains("delete-btn")) {
+document.getElementById("studentList").addEventListener(
+    "click",
+    function(event) {
+
         const studentId = Number(event.target.dataset.id);
 
-        students = students.filter(student => student.id !== studentId);
+        if (!studentId) return;
 
-        displayStudents();
-        updateDashboard();
+        if (event.target.classList.contains("delete-btn")) {
 
-        showMessage("Student record deleted.");
+            const confirmed = confirm(
+                "Are you sure you want to delete this student?"
+            );
+
+            if (!confirmed) return;
+
+            const previousStudents = [...students];
+
+            students = students.filter(
+                student => student.id !== studentId
+            );
+
+            if (!saveStudents()) {
+                students = previousStudents;
+                return;
+            }
+
+            displayStudents();
+            updateDashboard();
+
+            showMessage("Student deleted successfully!");
+        }
+
+        if (event.target.classList.contains("edit-btn")) {
+
+            const student = students.find(
+                item => item.id === studentId
+            );
+
+            if (!student) return;
+
+            const newName = prompt(
+                "Enter student name:",
+                student.name
+            );
+
+            if (newName === null) return;
+
+            const newSubject = prompt(
+                "Enter subject:",
+                student.subject
+            );
+
+            if (newSubject === null) return;
+
+            const newMark = prompt(
+                "Enter mark (0-100):",
+                student.mark
+            );
+
+            if (newMark === null) return;
+
+            const name = newName.trim();
+            const subject = newSubject.trim();
+            const mark = Number(newMark);
+
+            if (
+                !name ||
+                !subject ||
+                !Number.isInteger(mark) ||
+                mark < 0 ||
+                mark > 100
+            ) {
+                showMessage("Please enter valid details.");
+                return;
+            }
+
+            const previousStudents = students.map(item => ({ ...item }));
+
+            student.name = name;
+            student.subject = subject;
+            student.mark = mark;
+
+            if (!saveStudents()) {
+                students = previousStudents;
+                return;
+            }
+
+            displayStudents();
+            updateDashboard();
+
+            showMessage("Student updated successfully!");
+        }
     }
-});
+);
 
 // ==========================================
 // EXPORT JSON
 // ==========================================
 
-document.getElementById("exportBtn").addEventListener("click", function() {
-    const jsonData = JSON.stringify(students, null, 2);
+document.getElementById("exportBtn").addEventListener(
+    "click",
+    function() {
 
-    const blob = new Blob([jsonData], {
-        type: "application/json"
-    });
+        const jsonData = JSON.stringify(students, null, 2);
 
-    const url = URL.createObjectURL(blob);
+        const blob = new Blob([jsonData], {
+            type: "application/json"
+        });
 
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "student-records.json";
+        const url = URL.createObjectURL(blob);
 
-    link.click();
+        const link = document.createElement("a");
 
-    URL.revokeObjectURL(url);
+        link.href = url;
+        link.download = "student-records.json";
 
-    showMessage("Records exported successfully!");
-});
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showMessage("Records exported successfully!");
+    }
+);
 
 // ==========================================
 // VALIDATE IMPORTED RECORDS
@@ -312,7 +466,12 @@ function validateRecords(records) {
     const ids = new Set();
 
     return records.every(student => {
-        if (!student || typeof student !== "object" || Array.isArray(student)) {
+
+        if (
+            !student ||
+            typeof student !== "object" ||
+            Array.isArray(student)
+        ) {
             return false;
         }
 
@@ -340,57 +499,82 @@ function validateRecords(records) {
 // IMPORT JSON
 // ==========================================
 
-document.getElementById("importFile").addEventListener("change", async function(event) {
-    const file = event.target.files[0];
+document.getElementById("importFile").addEventListener(
+    "change",
+    async function(event) {
 
-    if (!file) return;
+        const file = event.target.files[0];
 
-    try {
-        const fileContent = await file.text();
-        const importedRecords = JSON.parse(fileContent);
+        if (!file) return;
 
-        if (!validateRecords(importedRecords)) {
-            throw new Error("Invalid student record format.");
+        try {
+            const fileContent = await file.text();
+
+            const importedRecords = JSON.parse(fileContent);
+
+            if (!validateRecords(importedRecords)) {
+                throw new Error("Invalid file format.");
+            }
+
+            const previousStudents = students;
+
+            students = importedRecords.map(student => ({
+                ...student,
+                name: student.name.trim(),
+                subject: student.subject.trim()
+            }));
+
+            if (!saveStudents()) {
+                students = previousStudents;
+                throw new Error("Unable to save imported records.");
+            }
+
+            updateDashboard();
+            displayStudents();
+
+            showMessage("Records imported successfully!");
+
+        } catch (error) {
+            showMessage(
+                "Import failed. Please select a valid JSON file."
+            );
         }
 
-        students = importedRecords.map(student => ({
-            ...student,
-            name: student.name.trim(),
-            subject: student.subject.trim()
-        }));
+        event.target.value = "";
+    }
+);
+
+// ==========================================
+// CLEAR ALL RECORDS
+// ==========================================
+
+document.getElementById("resetBtn").addEventListener(
+    "click",
+    function() {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete all student records?"
+        );
+
+        if (!confirmed) return;
+
+        const previousStudents = students;
+
+        students = [];
+
+        if (!saveStudents()) {
+            students = previousStudents;
+            return;
+        }
+
+        document.getElementById("searchInput").value = "";
 
         updateDashboard();
         displayStudents();
 
-        showMessage("Records imported successfully!");
-
-    } catch (error) {
-        showMessage("Import failed. Please select a valid JSON file.");
+        showMessage("All student records cleared.");
     }
-
-    event.target.value = "";
-});
-
-// ==========================================
-// RESET RECORDS
-// ==========================================
-
-document.getElementById("resetBtn").addEventListener("click", function() {
-    const confirmReset = confirm(
-        "Are you sure you want to restore the original sample records?"
-    );
-
-    if (!confirmReset) return;
-
-    students = [...sampleStudents];
-
-    document.getElementById("searchInput").value = "";
-
-    updateDashboard();
-    displayStudents();
-
-    showMessage("Sample records restored.");
-});
+);
 
 // ==========================================
 // INITIAL DISPLAY
