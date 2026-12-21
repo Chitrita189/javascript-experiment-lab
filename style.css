@@ -1,44 +1,44 @@
 
 /* ============================================
-   STUDENTHUB | SAGE & IVORY DESIGN
+   STUDENTHUB | LAVENDER & DUSTY BLUE
 ============================================ */
 
 :root {
     color-scheme: light;
-    --bg: #f6f7f2;
+    --bg: #f8f7fc;
     --surface: #ffffff;
-    --surface-soft: #edf1e9;
-    --text: #29352d;
-    --muted: #788477;
-    --border: #e1e8df;
-    --primary: #66836b;
-    --primary-hover: #506b55;
-    --primary-soft: #e8eee5;
-    --accent: #b99a68;
-    --accent-soft: #f4eee2;
-    --success: #54836a;
-    --danger: #bd6262;
-    --danger-soft: #faeeee;
-    --shadow: 0 8px 28px rgba(45, 65, 48, 0.06);
+    --surface-soft: #f0edf7;
+    --text: #343047;
+    --muted: #858098;
+    --border: #e7e2f0;
+    --primary: #8173a8;
+    --primary-hover: #6d6095;
+    --primary-soft: #eee9f7;
+    --accent: #8299bd;
+    --accent-soft: #eaf0f8;
+    --success: #648c80;
+    --danger: #c16d7d;
+    --danger-soft: #faedf1;
+    --shadow: 0 8px 28px rgba(65, 53, 100, 0.07);
 }
 
 [data-theme="dark"] {
     color-scheme: dark;
-    --bg: #171e19;
-    --surface: #222c24;
-    --surface-soft: #2c382e;
-    --text: #edf2eb;
-    --muted: #a4b0a3;
-    --border: #39473b;
-    --primary: #91ad91;
-    --primary-hover: #a7c0a5;
-    --primary-soft: #304034;
-    --accent: #c9ad7b;
-    --accent-soft: #3b352a;
-    --success: #8cbd9c;
-    --danger: #e18b8b;
-    --danger-soft: #432d2d;
-    --shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    --bg: #191a28;
+    --surface: #242537;
+    --surface-soft: #303148;
+    --text: #eeecf7;
+    --muted: #aaa6c0;
+    --border: #3b3b55;
+    --primary: #b5a6df;
+    --primary-hover: #c8bce9;
+    --primary-soft: #39334f;
+    --accent: #9aafd4;
+    --accent-soft: #30394c;
+    --success: #91bbaa;
+    --danger: #e394a5;
+    --danger-soft: #49303d;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
 }
 
 /* RESET */
@@ -83,8 +83,8 @@ label:focus-visible {
     width: 255px;
     min-height: 100vh;
     flex-shrink: 0;
-    background: #e8eee5;
-    color: #29352d;
+    background: #e9e2f5;
+    color: #39334c;
     padding: 29px 18px 20px;
     display: flex;
     flex-direction: column;
@@ -105,7 +105,7 @@ label:focus-visible {
     border-radius: 13px;
     display: grid;
     place-items: center;
-    background: #66836b;
+    background: #8173a8;
     color: white;
     font-family: "Playfair Display", serif;
     font-size: 24px;
@@ -118,14 +118,14 @@ label:focus-visible {
 }
 
 .brand p {
-    color: #788477;
+    color: #827b98;
     font-size: 9px;
     letter-spacing: 2px;
     margin-top: 5px;
 }
 
 .menu-label {
-    color: #788477;
+    color: #827b98;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -147,7 +147,7 @@ label:focus-visible {
     padding: 13px 14px;
     border: none;
     border-radius: 9px;
-    color: #526354;
+    color: #625b78;
     background: transparent;
     text-align: left;
     font-size: 12px;
@@ -155,14 +155,14 @@ label:focus-visible {
 }
 
 .nav-link:hover {
-    background: #dce6da;
-    color: #29352d;
+    background: #ded5ee;
+    color: #39334c;
 }
 
 .nav-link.active {
-    background: #66836b;
+    background: #8173a8;
     color: white;
-    box-shadow: inset 3px 0 #b99a68;
+    box-shadow: inset 3px 0 #a9bad7;
 }
 
 .nav-icon {
@@ -174,11 +174,11 @@ label:focus-visible {
 .sidebar-footer {
     margin-top: auto;
     padding: 19px 10px 5px;
-    border-top: 1px solid #d5dfd3;
+    border-top: 1px solid #d8cfe7;
 }
 
 .footer-symbol {
-    color: #66836b;
+    color: #8173a8;
     font-size: 20px;
     margin-bottom: 9px;
 }
@@ -190,7 +190,7 @@ label:focus-visible {
 
 .sidebar-footer small {
     display: block;
-    color: #788477;
+    color: #827b98;
     font-size: 10px;
     margin-top: 6px;
 }
@@ -198,36 +198,36 @@ label:focus-visible {
 /* DARK SIDEBAR */
 
 [data-theme="dark"] .sidebar {
-    background: #202b22;
-    color: #edf2eb;
+    background: #242438;
+    color: #eeecf7;
 }
 
 [data-theme="dark"] .brand p,
 [data-theme="dark"] .menu-label,
 [data-theme="dark"] .sidebar-footer small {
-    color: #a4b0a3;
+    color: #aaa6c0;
 }
 
 [data-theme="dark"] .nav-link {
-    color: #c4d0c3;
+    color: #c5c0d8;
 }
 
 [data-theme="dark"] .nav-link:hover {
-    background: #304034;
+    background: #39364f;
     color: white;
 }
 
 [data-theme="dark"] .nav-link.active {
-    background: #506b55;
+    background: #665987;
     color: white;
 }
 
 [data-theme="dark"] .sidebar-footer {
-    border-color: #39473b;
+    border-color: #3b3b55;
 }
 
 [data-theme="dark"] .sidebar-footer p {
-    color: #edf2eb;
+    color: #eeecf7;
 }
 
 /* MAIN AREA */
@@ -331,12 +331,12 @@ label:focus-visible {
 
 .hero {
     min-height: 225px;
-    background: linear-gradient(115deg, #dce8d9, #eef2e8);
+    background: linear-gradient(115deg, #e9e2f5, #dce5f5);
     border-radius: 16px;
     padding: 30px 35px;
     position: relative;
     overflow: hidden;
-    color: #29352d;
+    color: #39334c;
     display: flex;
     align-items: center;
     margin-bottom: 34px;
@@ -349,7 +349,7 @@ label:focus-visible {
 }
 
 .hero-tag {
-    color: #66836b;
+    color: #756794;
     font-size: 9px;
     letter-spacing: 2px;
     font-weight: 700;
@@ -363,14 +363,14 @@ label:focus-visible {
 }
 
 .hero p {
-    color: #59695b;
+    color: #625d77;
     max-width: 420px;
     font-size: 12px;
     line-height: 1.7;
 }
 
 .hero-button {
-    background: #66836b;
+    background: #8173a8;
     color: white;
     border: none;
     padding: 11px 17px;
@@ -382,7 +382,7 @@ label:focus-visible {
 }
 
 .hero-button:hover {
-    background: #506b55;
+    background: #6d6095;
     transform: translateY(-2px);
 }
 
@@ -396,7 +396,7 @@ label:focus-visible {
 
 .hero-circle {
     position: absolute;
-    border: 1px solid rgba(102, 131, 107, 0.25);
+    border: 1px solid rgba(129, 115, 168, 0.3);
     border-radius: 50%;
 }
 
@@ -412,34 +412,34 @@ label:focus-visible {
     height: 135px;
     right: 33px;
     top: 48px;
-    background: rgba(102, 131, 107, 0.08);
+    background: rgba(129, 115, 168, 0.09);
 }
 
 .hero-star {
     position: absolute;
     right: 88px;
     top: 89px;
-    color: #b99a68;
+    color: #8299bd;
     font-size: 44px;
 }
 
 [data-theme="dark"] .hero {
-    background: linear-gradient(115deg, #293b2d, #344638);
-    color: #edf2eb;
+    background: linear-gradient(115deg, #39334f, #303d55);
+    color: #f1eef9;
 }
 
 [data-theme="dark"] .hero-tag,
 [data-theme="dark"] .hero-star {
-    color: #c9ad7b;
+    color: #c3b5e9;
 }
 
 [data-theme="dark"] .hero p {
-    color: #d0dbce;
+    color: #d0cde0;
 }
 
 [data-theme="dark"] .hero-button {
-    background: #91ad91;
-    color: #172019;
+    background: #b5a6df;
+    color: #242137;
 }
 
 /* SECTION HEADINGS */
@@ -596,7 +596,7 @@ label:focus-visible {
     height: 100%;
     min-width: 0;
     border-radius: 10px;
-    background: var(--primary);
+    background: linear-gradient(90deg, #8173a8, #8299bd);
     transition: width 0.35s ease;
 }
 
@@ -631,28 +631,44 @@ label:focus-visible {
 
 .subject-average-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    align-items: stretch;
 }
 
 .average-card {
-    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    padding: 18px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface-soft);
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--surface-soft), var(--surface));
 }
 
 .average-subject {
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .average-value {
     color: var(--primary);
     font-family: "Playfair Display", serif;
-    font-size: 24px;
+    font-size: 27px;
     font-weight: 700;
+    line-height: 1.2;
+}
+
+.average-card small,
+.average-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
 }
 
 /* TABLE */
@@ -927,7 +943,7 @@ tbody tr:hover {
 }
 
 .import-art {
-    color: #9b7541;
+    color: #7189b1;
     background: var(--accent-soft);
 }
 
@@ -1087,7 +1103,7 @@ tbody tr:hover {
     max-width: calc(100% - 40px);
     padding: 13px 18px;
     border-radius: 9px;
-    background: #506b55;
+    background: #665987;
     color: white;
     box-shadow: var(--shadow);
     font-size: 11px;
