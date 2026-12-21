@@ -4,93 +4,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Record Explorer</title>
+    <meta name="theme-color" content="#702c42">
+    <title>StudentHub | Student Record Explorer</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
-<body>
 
+<body>
 <div class="app">
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
         <div class="brand">
-            <div class="brand-icon">S</div>
+            <div class="brand-mark">S</div>
             <div>
                 <h2>StudentHub</h2>
-                <p>Record Explorer</p>
+                <p>RECORD EXPLORER</p>
             </div>
         </div>
 
-        <p class="menu-heading">MENU</p>
+        <div class="menu-label">WORKSPACE</div>
 
-        <nav>
-            <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
-            <button class="nav-link" data-page="students">♙ All Students</button>
-            <button class="nav-link" data-page="add">＋ Add Student</button>
-            <button class="nav-link" data-page="files">⇅ Import / Export</button>
-            <button class="nav-link" data-page="about">ⓘ About Project</button>
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">⌂</span> Dashboard
+            </button>
+            <button class="nav-link" data-page="students">
+                <span class="nav-icon">♙</span> All Students
+            </button>
+            <button class="nav-link" data-page="add">
+                <span class="nav-icon">＋</span> Add Student
+            </button>
+            <button class="nav-link" data-page="files">
+                <span class="nav-icon">⇅</span> Import / Export
+            </button>
+            <button class="nav-link" data-page="about">
+                <span class="nav-icon">ⓘ</span> About Project
+            </button>
         </nav>
 
-        <div class="sidebar-bottom">
-            <p>JavaScript Experiment Lab</p>
-            <small>Student Record Management</small>
+        <div class="sidebar-footer">
+            <div class="footer-symbol">✦</div>
+            <p>Organise. Analyse. Achieve.</p>
+            <small>JavaScript Experiment Lab</small>
         </div>
     </aside>
 
     <main class="main-content">
 
         <header class="topbar">
-            <div>
-                <h1 id="pageTitle">Dashboard</h1>
-                <p>Manage and explore student records.</p>
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+                <div>
+                    <p class="eyebrow">STUDENT MANAGEMENT</p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
             </div>
-            <div class="profile">SE</div>
+
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+                    <span id="themeIcon">☾</span>
+                    <span id="themeText">Dark mode</span>
+                </button>
+                <div class="profile-mark">SH</div>
+            </div>
         </header>
 
         <!-- DASHBOARD -->
         <section class="page active" id="dashboard">
-            <div class="welcome">
-                <div>
-                    <h2>Welcome to StudentHub 👋</h2>
-                    <p>Your student records, organised in one place.</p>
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-tag">YOUR ACADEMIC SPACE</span>
+                    <h2>Every record tells<br> a story.</h2>
+                    <p>Keep your student information organised and explore academic performance in one place.</p>
+                    <button class="hero-button" data-go="add">＋ Add a student</button>
                 </div>
-                <button class="primary-btn" data-go="add">+ Add Student</button>
+                <div class="hero-decoration">
+                    <div class="hero-circle circle-one"></div>
+                    <div class="hero-circle circle-two"></div>
+                    <span class="hero-star">✦</span>
+                </div>
+            </div>
+
+            <div class="section-intro">
+                <div>
+                    <p class="eyebrow">AT A GLANCE</p>
+                    <h2>Overview</h2>
+                </div>
+                <span class="live-label"><span></span> Live statistics</span>
             </div>
 
             <div class="stats-grid">
-                <div class="stat-card">
-                    <span>Total Students</span>
-                    <h2 id="total">0</h2>
-                    <small>Registered records</small>
-                </div>
-                <div class="stat-card">
-                    <span>Average Mark</span>
-                    <h2 id="average">0</h2>
-                    <small>Overall performance</small>
-                </div>
-                <div class="stat-card">
-                    <span>Highest Mark</span>
-                    <h2 id="highest">0</h2>
-                    <small>Top score</small>
-                </div>
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Students</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <h3 id="total">0</h3>
+                    <p>Registered records</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Mark</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+                    <h3 id="average">0.00</h3>
+                    <p>Overall performance</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Highest Mark</span>
+                        <span class="stat-icon">✧</span>
+                    </div>
+                    <h3 id="highest">0</h3>
+                    <p>Top score recorded</p>
+                </article>
             </div>
 
-            <div class="panel">
+            <div class="analytics-grid">
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">ACADEMIC INSIGHTS</p>
+                            <h3>Grade Distribution</h3>
+                        </div>
+                    </div>
+                    <div id="gradeChart" class="chart-area"></div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">SUBJECT OVERVIEW</p>
+                            <h3>Students by Subject</h3>
+                        </div>
+                    </div>
+                    <div id="subjectChart" class="chart-area"></div>
+                </article>
+            </div>
+
+            <article class="panel recent-panel">
                 <div class="panel-heading">
                     <div>
-                        <h3>Recent Student Records</h3>
-                        <p>Your student list at a glance.</p>
+                        <p class="eyebrow">LATEST ENTRIES</p>
+                        <h3>Recent Students</h3>
                     </div>
-                    <button class="text-btn" data-go="students">View all →</button>
+                    <button class="text-button" data-go="students">View all →</button>
                 </div>
 
-                <div class="table-wrapper">
+                <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Name</th>
+                                <th>Student</th>
                                 <th>Subject</th>
                                 <th>Mark</th>
                                 <th>Grade</th>
@@ -99,129 +169,171 @@
                         <tbody id="dashboardList"></tbody>
                     </table>
                 </div>
-            </div>
+            </article>
         </section>
 
         <!-- ALL STUDENTS -->
         <section class="page" id="students">
-            <div class="section-heading">
+            <div class="section-intro page-intro">
                 <div>
+                    <p class="eyebrow">YOUR RECORD COLLECTION</p>
                     <h2>All Students</h2>
-                    <p>Search and manage your student records.</p>
+                    <p class="section-description">Search, review and manage student records.</p>
                 </div>
-                <button class="primary-btn" data-go="add">+ Add Student</button>
+                <button class="primary-button" data-go="add">＋ Add Student</button>
             </div>
 
-            <div class="panel">
-                <input type="text" id="searchInput" placeholder="Search by student name or subject...">
+            <article class="panel">
+                <div class="toolbar">
+                    <input type="search" id="searchInput" placeholder="Search name or subject..." aria-label="Search students">
+                    <span class="record-count" id="recordCount">0 records</span>
+                </div>
 
-                <div class="table-wrapper">
+                <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Name</th>
+                                <th>Student</th>
                                 <th>Subject</th>
                                 <th>Mark</th>
                                 <th>Grade</th>
-                                <th>Action</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="studentList"></tbody>
                     </table>
                 </div>
                 <p id="emptyMessage" class="empty-message"></p>
-            </div>
+            </article>
         </section>
 
         <!-- ADD STUDENT -->
         <section class="page" id="add">
-            <div class="section-heading">
+            <div class="section-intro page-intro">
                 <div>
-                    <h2>Add New Student</h2>
-                    <p>Enter the details to create a student record.</p>
+                    <p class="eyebrow">STUDENT INFORMATION</p>
+                    <h2 id="formHeading">Add New Student</h2>
+                    <p class="section-description">Enter the details below to create a student record.</p>
                 </div>
             </div>
 
-            <div class="panel form-panel">
+            <article class="panel form-panel">
                 <form id="studentForm">
+                    <div class="form-heading">
+                        <span class="form-icon">✦</span>
+                        <div>
+                            <h3>Student Details</h3>
+                            <p>All fields are required.</p>
+                        </div>
+                    </div>
+
                     <label for="name">Student Name</label>
-                    <input type="text" id="name" placeholder="Enter student name" required>
+                    <input type="text" id="name" placeholder="Enter full name" maxlength="80" required>
 
                     <label for="subject">Subject</label>
-                    <input type="text" id="subject" placeholder="Enter subject" required>
+                    <input type="text" id="subject" placeholder="Enter subject name" maxlength="80" required>
 
-                    <label for="mark">Mark (0–100)</label>
-                    <input type="number" id="mark" placeholder="Enter mark" min="0" max="100" required>
+                    <label for="mark">Mark</label>
+                    <input type="number" id="mark" placeholder="Enter mark from 0 to 100" min="0" max="100" step="1" required>
 
-                    <button type="submit" class="primary-btn">Save Student Record</button>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="saveStudentButton">Save Student</button>
+                        <button type="button" class="secondary-button" id="cancelEditButton" hidden>Cancel</button>
+                    </div>
                 </form>
-            </div>
+            </article>
         </section>
 
         <!-- IMPORT / EXPORT -->
         <section class="page" id="files">
-            <div class="section-heading">
+            <div class="section-intro page-intro">
                 <div>
+                    <p class="eyebrow">DATA MANAGEMENT</p>
                     <h2>Import & Export</h2>
-                    <p>Manage your student data using JSON files.</p>
+                    <p class="section-description">Keep a backup or restore your student records.</p>
                 </div>
             </div>
 
             <div class="file-grid">
-                <div class="panel file-card">
-                    <div class="file-icon">↓</div>
+                <article class="panel file-card">
+                    <div class="file-art export-art">↓</div>
+                    <p class="eyebrow">BACK UP YOUR DATA</p>
                     <h3>Export Records</h3>
-                    <p>Download all student records as a JSON file.</p>
-                    <button id="exportBtn" class="primary-btn">Download JSON</button>
-                </div>
+                    <p>Download your current student records in JSON format.</p>
+                    <button id="exportBtn" class="primary-button">Download JSON</button>
+                </article>
 
-                <div class="panel file-card">
-                    <div class="file-icon">↑</div>
+                <article class="panel file-card">
+                    <div class="file-art import-art">↑</div>
+                    <p class="eyebrow">RESTORE YOUR DATA</p>
                     <h3>Import Records</h3>
-                    <p>Choose a previously exported JSON file.</p>
+                    <p>Select a valid student JSON file to restore records.</p>
+                    <label class="upload-button" for="importFile">Choose JSON File</label>
                     <input type="file" id="importFile" accept=".json,application/json">
-                </div>
+                    <p class="file-note">Importing replaces the current records.</p>
+                </article>
             </div>
 
-            <div class="panel danger-panel">
-                <h3>Reset Student Records</h3>
-                <p>Restore the original sample student records.</p>
-                <button id="resetBtn" class="danger-btn">Reset Data</button>
-            </div>
+            <article class="panel danger-panel">
+                <div>
+                    <h3>Clear All Records</h3>
+                    <p>Remove all saved student records from this browser.</p>
+                </div>
+                <button id="resetBtn" class="danger-button">Clear Records</button>
+            </article>
         </section>
 
         <!-- ABOUT -->
         <section class="page" id="about">
-            <div class="section-heading">
+            <div class="section-intro page-intro">
                 <div>
-                    <h2>About This Project</h2>
-                    <p>JavaScript Experiment Lab</p>
+                    <p class="eyebrow">PROJECT INFORMATION</p>
+                    <h2>About StudentHub</h2>
+                    <p class="section-description">A practical demonstration of core JavaScript concepts.</p>
                 </div>
             </div>
 
-            <div class="panel about-panel">
+            <article class="panel about-panel">
+                <div class="about-emblem">S</div>
+                <p class="eyebrow">JAVASCRIPT EXPERIMENT LAB</p>
                 <h2>Student Record Explorer</h2>
-                <p>A browser-based application developed to demonstrate core JavaScript concepts through student record management.</p>
+                <p class="about-description">
+                    A browser-based student record management application designed to demonstrate JavaScript functions, arrays, strings, objects and browser file handling.
+                </p>
+
+                <div class="about-divider"></div>
 
                 <h3>Concepts Demonstrated</h3>
-                <ul>
-                    <li>JavaScript functions</li>
+                <ul class="concept-list">
+                    <li>Reusable JavaScript functions</li>
                     <li>Arrays and array methods</li>
-                    <li>String manipulation and searching</li>
+                    <li>String processing and searching</li>
                     <li>Objects and student records</li>
-                    <li>JSON import and export using browser file APIs</li>
+                    <li>JSON import and export</li>
                     <li>DOM manipulation and event handling</li>
+                    <li>Browser Local Storage</li>
                 </ul>
 
                 <h3>Technologies Used</h3>
-                <p>HTML, CSS, JavaScript and JSON.</p>
-            </div>
+                <div class="tech-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>JSON</span>
+                    <span>Browser APIs</span>
+                </div>
+            </article>
         </section>
 
-        <div id="message" class="message"></div>
+        <footer class="main-footer">
+            <span>StudentHub</span>
+            <span>Made for learning · JavaScript Experiment Lab</span>
+        </footer>
 
     </main>
 </div>
+
+<div id="message" class="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
 </body>
